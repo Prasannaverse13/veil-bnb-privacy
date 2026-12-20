@@ -3,6 +3,8 @@
 Veil is one app with eight modules. Each module does one private action: bid, pay, prove, shield, swap, bridge, route or ask. Each one also shows an
 **Exposure Ledger** listing what stayed hidden, what's public, and who can decrypt what.
 
+**Live app:** https://veil-bnb-privacy.vercel.app · **Code:** https://github.com/Prasannaverse13/veil-bnb-privacy
+
 Built for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) (HackQuest, Dec 2026 – Jan 2027).
 
 ## Modules and prize tracks
@@ -111,7 +113,8 @@ flowchart LR
 | Live page smoke test | All pages return 200; no console errors in headless Edge |
 | SIWE sign-in → session → API | Pass (nonce, verify, session, 401 when signed out) |
 | NEAR Intents token list (live 1Click) | Pass: live ZEC and BSC assets |
-| OpenAI agent end to end | Pass: signed-in request, tool call (`compare_rails`), answer in 3.5s, ~2k tokens |
+| OpenAI agent end to end | Pass, locally and on the live Vercel app: SIWE sign-in, tool call (`compare_rails`), answer in ~3.5s |
+| Live deployment (Vercel) | Pass: all 10 pages and the auth/intents APIs return 200 |
 | BSC testnet deployment | Pending: waiting for testnet gas (see "Run it") |
 | Mainnet flows (Hinkal, ZEC swap) and Flap enablement | Pending: need mainnet funds / Flap approval |
 

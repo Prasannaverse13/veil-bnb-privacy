@@ -16,8 +16,8 @@ Deadline: **Jan 15, 2027 23:59** (Zama: 23:59 UTC). Four.meme also needs its par
 | Privacy Pools v2 SDK | Early access, not on npm; request from 0xbow |
 | `ONECLICK_API_KEY` (NEAR swaps, ZEC) | Needed for live quotes |
 | Hinkal mainnet flow + ZEC tx hashes | Need a run with small mainnet funds; record tx hashes here |
-| Codebase link | Push to GitHub |
-| App website link | Host `web/` on Vercel (README "Host the app") |
+| Codebase link | Done: https://github.com/Prasannaverse13/veil-bnb-privacy |
+| App website link | Done: https://veil-bnb-privacy.vercel.app (agent verified live) |
 | X post + 3-min video | Use the script and thread below |
 
 ## One-liner
