@@ -1,0 +1,13 @@
+{
+  "chainId": 97,
+  "deployedAt": "2026-12-20T17:25:32.680Z",
+  "deployer": "0x6a1113dfe005ee44006bb290bb6a5844c32fe3e3",
+  "VeilUSD": "0x34cd5b064317aa5e835e5db10bf0e3dc3c0d9352",
+  "LaunchTokenDeployer": "0x90cdc9b0d2022b03450ab1d2118b7d77479461ad",
+  "SealedBidLaunch": "0x8e51e66ab21012731619ed467beed2e0f2b87146",
+  "ConfidentialPayroll": "0x4b6d16c3c946c8d9818ccd2e5c805dd0724098af",
+  "PrivateGate": "0xede9879e649ae8a2c48ea29eccffc37512d084ee",
+  "VeilLauncherFactory": "0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7",
+  "PrivateRewardsVaultFactory": "0x7705316a3209a2bfbcd6f945da196bfc28519091",
+  "FlapPortal": "0x000042108465206185A077Edc3F3fd2b49060000"
+}

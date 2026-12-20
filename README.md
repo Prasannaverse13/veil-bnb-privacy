@@ -85,6 +85,20 @@ flowchart LR
 3. Each allocation is computed over ciphertext as `bid × supply / total`, and only the bidder can decrypt their own.
 4. Proceeds can seed a public pool through a Veil launcher on Flap.
 
+## Deployed contracts (BSC testnet, chain 97)
+
+| Contract | Address |
+|---|---|
+| VeilUSD (cVUSD, ERC-7984) | [`0x34cd5b064317aa5e835e5db10bf0e3dc3c0d9352`](https://testnet.bscscan.com/address/0x34cd5b064317aa5e835e5db10bf0e3dc3c0d9352) |
+| SealedBidLaunch | [`0x8e51e66ab21012731619ed467beed2e0f2b87146`](https://testnet.bscscan.com/address/0x8e51e66ab21012731619ed467beed2e0f2b87146) |
+| ConfidentialPayroll | [`0x4b6d16c3c946c8d9818ccd2e5c805dd0724098af`](https://testnet.bscscan.com/address/0x4b6d16c3c946c8d9818ccd2e5c805dd0724098af) |
+| PrivateGate | [`0xede9879e649ae8a2c48ea29eccffc37512d084ee`](https://testnet.bscscan.com/address/0xede9879e649ae8a2c48ea29eccffc37512d084ee) |
+| LaunchTokenDeployer | [`0x90cdc9b0d2022b03450ab1d2118b7d77479461ad`](https://testnet.bscscan.com/address/0x90cdc9b0d2022b03450ab1d2118b7d77479461ad) |
+| VeilLauncherFactory (Flap) | [`0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7`](https://testnet.bscscan.com/address/0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7) |
+| PrivateRewardsVaultFactory (Flap) | [`0x7705316a3209a2bfbcd6f945da196bfc28519091`](https://testnet.bscscan.com/address/0x7705316a3209a2bfbcd6f945da196bfc28519091) |
+
+Flap Portal: `0x000042108465206185A077Edc3F3fd2b49060000`. Addresses are also in `contracts/deployments/bscTestnet.json`.
+
 ## Integrations
 
 | Integration | Where in the code | How it's used |
@@ -115,8 +129,18 @@ flowchart LR
 | NEAR Intents token list (live 1Click) | Pass: live ZEC and BSC assets |
 | OpenAI agent end to end | Pass, locally and on the live Vercel app: SIWE sign-in, tool call (`compare_rails`), answer in ~3.5s |
 | Live deployment (Vercel) | Pass: all 10 pages and the auth/intents APIs return 200 |
-| BSC testnet deployment | Pending: waiting for testnet gas (see "Run it") |
+| BSC testnet deployment | Pass: 7 contracts deployed, code verified at every address |
+| Encrypted flows on BSC testnet | Pass: launch, eligibility, payroll and user decrypt (transactions below) |
 | Mainnet flows (Hinkal, ZEC swap) and Flap enablement | Pending: need mainnet funds / Flap approval |
+
+**End-to-end on BSC testnet** (real Zama relayer + KMS, 2026-12-20):
+
+| Flow | Transactions |
+|---|---|
+| cVUSD faucet → encrypted balance | [`0x160bcefb…`](https://testnet.bscscan.com/tx/0x160bcefbae1f16025c1a0e1defc2ae4681131ab07d8d62c0f4c4cbf9edc1de32) |
+| Sealed-bid launch: createSale → encrypted bid → requestSettle → KMS-proven settle → claim; the bidder user-decrypts the allocation (1e12 = full supply) | [`0xbf2f3bb2…`](https://testnet.bscscan.com/tx/0xbf2f3bb268bc8871a77eac2a144ca651d98f4ef2270e8127a795723542accf9c) [`0x67904ab6…`](https://testnet.bscscan.com/tx/0x67904ab6a897ead3e7e35d07d044a797b674d318923d9b2d1aab6f2cfd9bce9b) [`0x5b9be62d…`](https://testnet.bscscan.com/tx/0x5b9be62de76a1dc4d9a075d3ac9d182381bf4d3c6886c2ba52c56a60365d3525) [`0xc5d7b007…`](https://testnet.bscscan.com/tx/0xc5d7b007df056211133540aed89907431169457f58d935cefa892274c6f85201) [`0x622d14da…`](https://testnet.bscscan.com/tx/0x622d14da2d4538f0a94e35d2ae9cf50549b591ab2496fd9263b7fee9ea5b5405) |
+| Private eligibility: checkEligibility → KMS public decrypt (true) → finalize with proof → `isEligible` = true | [`0x5f82d10b…`](https://testnet.bscscan.com/tx/0x5f82d10b6b17a2b9b8c7697f2bd571bc213f223760c685c168db8de0c7afa3e6) [`0x8be6e1b9…`](https://testnet.bscscan.com/tx/0x8be6e1b92940aa371aee6988bceb9fc2e65c34c436baf9007097e1fd3c3df7a7) |
+| Confidential payroll: createPayroll → addEmployee (SDK-encrypted salary) → runPayroll; the balance is user-decrypted with an EIP-712 permit | [`0x6a7a7064…`](https://testnet.bscscan.com/tx/0x6a7a706452ee0cdca3284193d3536f95497b83f3648e30fa212ed61bb6cc0eca) [`0x81a0db99…`](https://testnet.bscscan.com/tx/0x81a0db994f0abbf92f8df09322de90e555933f1f7a4d3b6b48eaa113b343ad7d) [`0xae39f6f9…`](https://testnet.bscscan.com/tx/0xae39f6f923a4489669808202677f7e84428066172dad6fd2ddf5f66d1f22207c) |
 
 ## Repo layout
 
@@ -160,7 +184,7 @@ The agent's hourly and daily limits are kept in memory per server instance. On s
 - **Testnet + mainnet split.** The Zama modules run on BSC testnet. Hinkal, Privacy Pools, NEAR Intents and ZEC run on mainnet assets.
 - **Privacy Pools v2.** The SDK is early-access and not public, so the rail reads live mainnet state and documents the SDK flow (`web/src/lib/rails/privacy-pools.ts`).
 - **AnomaPay.** SDK 2.0.1 ships keyring and Pay Address primitives but no transfer backend client. Veil derives a real Pay Address and hands sends off to anomapay.app.
-- **Flap.** `Portal.newLauncher` only accepts factories that Flap has enabled. VeilLauncherFactory is deployed and waiting for enablement.
+- **Flap.** `Portal.newLauncher` only accepts factories that Flap has enabled. VeilLauncherFactory is deployed at `0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7` and waiting for enablement.
 - **Four.meme.** No public TokenManager/OpenFour API docs were reachable. Veil exports a verifiable fair-launch certificate for OpenFour listing.
 - **NEAR confidential swaps.** The deposit and payout legs stay public and can be correlated by amount and timing. The ledger says so.
 - **Nym.** mix-fetch covers `fetch`. WebSockets (e.g. WalletConnect relay) and the SDKs' Web Worker requests aren't routed; they're listed as clearnet exceptions in the report.

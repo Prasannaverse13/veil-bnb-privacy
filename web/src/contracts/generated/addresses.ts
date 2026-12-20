@@ -2,10 +2,10 @@
 // Env overrides (NEXT_PUBLIC_<NAME>) win, so a redeploy doesn't need a rebuild of this file.
 
 export const deployed = {
-  "VeilUSD": "0x0000000000000000000000000000000000000000",
-  "SealedBidLaunch": "0x0000000000000000000000000000000000000000",
-  "ConfidentialPayroll": "0x0000000000000000000000000000000000000000",
-  "PrivateGate": "0x0000000000000000000000000000000000000000",
-  "VeilLauncherFactory": "0x0000000000000000000000000000000000000000",
-  "PrivateRewardsVaultFactory": "0x0000000000000000000000000000000000000000"
+  "VeilUSD": "0x34cd5b064317aa5e835e5db10bf0e3dc3c0d9352",
+  "SealedBidLaunch": "0x8e51e66ab21012731619ed467beed2e0f2b87146",
+  "ConfidentialPayroll": "0x4b6d16c3c946c8d9818ccd2e5c805dd0724098af",
+  "PrivateGate": "0xede9879e649ae8a2c48ea29eccffc37512d084ee",
+  "VeilLauncherFactory": "0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7",
+  "PrivateRewardsVaultFactory": "0x7705316a3209a2bfbcd6f945da196bfc28519091"
 } as const;

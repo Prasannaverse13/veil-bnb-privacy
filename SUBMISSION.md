@@ -11,8 +11,8 @@ Deadline: **Jan 15, 2027 23:59** (Zama: 23:59 UTC). Four.meme also needs its par
 | Web app (8 modules, wallet sign-in/out, agent) | Done. Production build passes; OpenAI agent verified end to end |
 | LICENSE + credits (Four.meme) | Done (`LICENSE`, README "Credits and licenses") |
 | Nym routing report | Done: `/app/network` → Export |
-| **BSC testnet deployment (Zama: required)** | **Blocked: deployer `0x6A1113dfe005eE44006BB290bB6A5844c32fe3e3` needs ~0.02 tBNB, then `npm run deploy:bscTestnet`** |
-| Flap factory enablement | After deploy: ask Flap to enable `VeilLauncherFactory` |
+| BSC testnet deployment (Zama: required) | Done: 7 contracts; launch, eligibility, payroll and decrypt verified on-chain (README "Verification") |
+| Flap factory enablement | Ask Flap to enable `VeilLauncherFactory` 0xe7d7a33e6e3e00cd15c4984a17dfa308cbbe1dd7 |
 | Privacy Pools v2 SDK | Early access, not on npm; request from 0xbow |
 | `ONECLICK_API_KEY` (NEAR swaps, ZEC) | Needed for live quotes |
 | Hinkal mainnet flow + ZEC tx hashes | Need a run with small mainnet funds; record tx hashes here |
