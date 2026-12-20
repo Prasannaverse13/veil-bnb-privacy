@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Veil tokens: see /DESIGN.md (reference lock: Solana, warm-light variant → BNB gold).
+   Semantic names: `ink` = foreground, `canvas` = page stage, `surface` = panels. */
+@theme inline {
+  --color-canvas: #000000;
+  --color-surface: #0d0c10;
+  --color-raised: #15141a;
+  --color-wash: rgba(255, 255, 255, 0.05);
+  --color-ink: #ffffff;
+  --color-ink-2: #b4b4bc;
+  --color-ink-3: #85858e;
+  --color-rule: rgba(255, 255, 255, 0.1);
+  --color-rule-strong: rgba(255, 255, 255, 0.2);
+  --color-gold: #f0b90b;
+  --color-amber: #f48252;
+  --color-cream: #fcefc7;
+  --color-signal: #f0b90b;
+  --color-ok: #3ddc97;
+  --color-leak: #ff6b5a;
+  --color-pending: #f5b544;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #000;
+}
+
+@layer components {
+  /* Instrument label: small uppercase mono. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  /* Secondary capsule (default). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border: 1px solid var(--color-rule-strong);
+    background: transparent;
+    color: var(--color-ink);
+    transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Primary: white capsule with a black circular arrow. One per local group. */
+  .btn-primary {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+    padding: 0 6px 0 20px;
+  }
+  .btn-primary::after {
+    content: "";
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background: #000
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h10M8 3l4 4-4 4'/%3E%3C/svg%3E")
+      center / 14px no-repeat;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-cream);
+  }
+  .btn-sm {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .btn-sm.btn-primary {
+    padding: 0 4px 0 14px;
+  }
+  .btn-sm.btn-primary::after {
+    width: 26px;
+    height: 26px;
+    background-size: 12px;
+  }
+  /* Selected state for segmented controls. */
+  .btn-on {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+  }
+
+  .field {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-ink);
+    font-size: 14px;
+  }
+  .field::placeholder {
+    color: var(--color-ink-3);
+  }
+  select.field option {
+    background: #15141a;
+  }
+  textarea.field {
+    height: auto;
+    padding: 10px 14px;
+  }
+  .field:focus {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -1px;
+    border-color: transparent;
+  }
+
+  /* Panels: dark tile, hairline edge, 12px radius. No drop shadows. */
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  /* Translucent tile for use over light fields. */
+  .glass {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "zero" 1;
+  }
+
+  /* Gold marker for the one clause that matters. */
+  .marker {
+    background: var(--color-gold);
+    color: #000;
+    box-shadow: 0 1px 0 var(--color-gold), 0 -1px 0 var(--color-gold);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Status dot. */
+  .sq {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  /* Encrypted value: a frosted, hatched bar. */
+  .redacted {
+    display: inline-block;
+    height: 1em;
+    vertical-align: -0.12em;
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(135deg, rgba(240, 185, 11, 0.28) 0 1px, transparent 1px 5px),
+      rgba(255, 255, 255, 0.14);
+  }
+
+  /* Faint horizontal scanlines for light stages. */
+  .scanlines {
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
