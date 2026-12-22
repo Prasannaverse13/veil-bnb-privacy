@@ -138,6 +138,7 @@ function SaleView({ sale, me, now, run, setTx, sdk, send, pending }: {
   const [claimed, setClaimed] = useState(false);
   const [clear, setClear] = useState<Record<string, bigint | boolean>>({});
   const [launcher, setLauncher] = useState("");
+  const [encrypting, setEncrypting] = useState(false);
 
   useEffect(() => {
     if (!publicClient) return;
@@ -181,12 +182,18 @@ function SaleView({ sale, me, now, run, setTx, sdk, send, pending }: {
             <Field label="Your sealed bid (cVUSD)" hint="Encrypted in your browser before it leaves. Bidding again tops up your bid.">
               <input className="field mono" inputMode="decimal" placeholder="250" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </Field>
-            <button className="btn btn-primary" disabled={!!pending || !amount} onClick={() => run(async () => {
-              const s = await sdk();
-              const enc = await encryptU64(s, SALE, me, parse6(amount));
+            <button className="btn btn-primary" disabled={!!pending || encrypting || !amount} onClick={() => run(async () => {
+              setEncrypting(true);
+              let enc: Awaited<ReturnType<typeof encryptU64>>;
+              try {
+                const s = await sdk();
+                enc = await encryptU64(s, SALE, me, parse6(amount));
+              } finally {
+                setEncrypting(false);
+              }
               setTx(await send("Bid", { address: SALE, abi: sealedBidLaunchAbi, functionName: "bid", args: [sale.id, enc.handle, enc.proof] }));
               setAmount("");
-            })}>{pending === "Bid" ? "Sealing…" : "Place sealed bid"}</button>
+            })}>{encrypting ? "Encrypting… ~20s" : pending === "Bid" ? "Confirm in wallet…" : "Place sealed bid"}</button>
           </div>
         )}
 

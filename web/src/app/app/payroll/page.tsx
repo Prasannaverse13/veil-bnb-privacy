@@ -54,6 +54,7 @@ function Employer() {
   const [name, setName] = useState("Core team");
   const [empAddr, setEmpAddr] = useState("");
   const [salary, setSalary] = useState("");
+  const [encrypting, setEncrypting] = useState(false);
   const [auditor, setAuditor] = useState("");
   const [tx, setTx] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -170,13 +171,19 @@ function Employer() {
             <section className="panel grid gap-4 p-4 sm:grid-cols-[1.4fr_1fr_auto] sm:items-end">
               <Field label="Employee address"><input className="field mono text-[13px]" placeholder="0x…" value={empAddr} onChange={(e) => setEmpAddr(e.target.value)} /></Field>
               <Field label="Salary per run (cVUSD)" hint="Encrypted in your browser"><input className="field mono" inputMode="decimal" placeholder="2500" value={salary} onChange={(e) => setSalary(e.target.value)} /></Field>
-              <button className="btn" disabled={!!pending || !isAddress(empAddr) || !salary} onClick={() => run(async () => {
-                const s = await sdk();
-                const enc = await encryptU64(s, PAYROLL, address!, parse6(salary));
+              <button className="btn" disabled={!!pending || encrypting || !isAddress(empAddr) || !salary} onClick={() => run(async () => {
+                setEncrypting(true);
+                let enc: Awaited<ReturnType<typeof encryptU64>>;
+                try {
+                  const s = await sdk();
+                  enc = await encryptU64(s, PAYROLL, address!, parse6(salary));
+                } finally {
+                  setEncrypting(false);
+                }
                 setTx(await send("Add employee", { address: PAYROLL, abi: confidentialPayrollAbi, functionName: "addEmployee", args: [current.id, empAddr as Hex, enc.handle, enc.proof] }));
                 setEmpAddr(""); setSalary("");
                 await Promise.all([load(), loadEmps()]);
-              })}>{pending === "Add employee" ? "Encrypting…" : "Add"}</button>
+              })}>{encrypting ? "Encrypting… ~20s" : pending === "Add employee" ? "Confirm in wallet…" : "Add"}</button>
             </section>
 
             <section className="panel grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
