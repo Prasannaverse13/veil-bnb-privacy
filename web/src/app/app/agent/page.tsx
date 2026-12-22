@@ -43,6 +43,7 @@ export default function AgentPage() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: next }),
+        credentials: "include",
         purpose: "Veil agent",
       });
       const d = (await r.json()) as { reply?: string; actions?: Action[]; error?: string };

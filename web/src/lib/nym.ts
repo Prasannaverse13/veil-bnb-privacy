@@ -160,6 +160,14 @@ export async function routedFetch(
     (init?.forceRoute !== "clearnet" && enabled && (isRoutedHost(host) || (sameOrigin && !isLocalHost())));
   const t0 = performance.now();
 
+  // mix-fetch can't carry this app's HttpOnly session cookie, so signed-in calls to our own API
+  // stay on clearnet (same-origin is already a documented exception; the server forwards onward).
+  if (wantMix && sameOrigin && init?.credentials === "include" && init?.forceRoute !== "mixnet") {
+    const res = await nativeFetch(input, init);
+    record({ host, path, purpose, route: "clearnet", ms: performance.now() - t0, ok: res.ok, note: "signed-in call: needs the session cookie, which mix-fetch can't carry" });
+    return res;
+  }
+
   if (wantMix) {
     let mf: MixFetch;
     try {
